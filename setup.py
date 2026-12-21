@@ -1,11 +1,12 @@
 # Copyright (c) 2024, Enno Richter
 #
-# Distributed under the 3-clause BSD license, see accompanying file LICENSE
+# Distributed under the Apache License, Version 2.0, see accompanying file LICENSE
 # or https://github.com/elohmeier/tessbind for details.
 
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 
 from setuptools import setup  # isort:skip
 from setuptools.command.build_ext import build_ext
@@ -20,9 +21,6 @@ from pybind11.setup_helpers import Pybind11Extension  # isort:skip
 
 def get_lib_dirs() -> dict[str, str]:
     """Detect if we installed libs in lib64 or lib."""
-
-    from pathlib import Path
-
     zlib_lib = "lib64" if Path("extern/zlib/zlib-install/lib64").exists() else "lib"
     libpng_lib = (
         "lib64" if Path("extern/libpng/libpng-install/lib64").exists() else "lib"
@@ -56,7 +54,7 @@ ext_modules = [
     Pybind11Extension(
         "tessbind._core",
         ["src/main.cpp"],
-        cxx_std=11,
+        cxx_std=17,
         include_dirs=[
             "extern/leptonica/leptonica-install/include",
             "extern/tesseract/tesseract-install/include",
@@ -77,8 +75,8 @@ class CustomBuildExt(build_ext):
                     # do not change the ordering of these objects
                     f"extern/tesseract/tesseract-install/{libs['TESSERACT_LIB']}/libtesseract.a",
                     f"extern/leptonica/leptonica-install/{libs['LEPTONICA_LIB']}/libleptonica.a",
-                    f"extern/libjpeg-turbo/libjpeg-turbo-install/{libs['LIBJPEG_LIB']}/libjpeg.a",
                     f"extern/libtiff/libtiff-install/{libs['LIBTIFF_LIB']}/libtiff.a",
+                    f"extern/libjpeg-turbo/libjpeg-turbo-install/{libs['LIBJPEG_LIB']}/libjpeg.a",
                     f"extern/libpng/libpng-install/{libs['LIBPNG_LIB']}/libpng16.a",
                     f"extern/zlib/zlib-install/{libs['ZLIB_LIB']}/libz.a",
                 ]

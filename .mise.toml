@@ -5,5 +5,5 @@ _.python.venv = { path = ".venv" }
 description = "Sync all extern submodules to their latest remote revisions"
 run = """
 git submodule update --init --recursive --remote \
-  extern/leptonica extern/libpng extern/tesseract extern/zlib
+  extern/leptonica extern/libjpeg-turbo extern/libpng extern/libtiff extern/tesseract extern/zlib
 """

@@ -10,7 +10,9 @@ if [[ "$response" =~ ^[Yy]$ ]]; then
 
     # Clean extern repos
     pushd extern/leptonica && git clean -fdx && popd || exit 1
+    pushd extern/libjpeg-turbo && git clean -fdx && popd || exit 1
     pushd extern/libpng && git clean -fdx && popd || exit 1
+    pushd extern/libtiff && git clean -fdx && popd || exit 1
     pushd extern/tesseract && git clean -fdx && popd || exit 1
     pushd extern/zlib && git clean -fdx && popd || exit 1
 else

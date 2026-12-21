@@ -2,12 +2,28 @@ graft src
 graft tests
 
 include LICENSE README.md pyproject.toml setup.py .git_archival.txt
-global-exclude __pycache__ *.py[cod] .venv
+global-exclude __pycache__ *.py[cod] *.so *.pyd *.dylib .venv
 
 include build_dependencies.sh
 
 # Include the build dependencies
 graft extern/leptonica
+graft extern/libjpeg-turbo
 graft extern/libpng
+graft extern/libtiff
 graft extern/tesseract
 graft extern/zlib
+
+# Exclude local CMake build and install artifacts from sdist
+prune extern/leptonica/build
+prune extern/leptonica/leptonica-install
+prune extern/libjpeg-turbo/build
+prune extern/libjpeg-turbo/libjpeg-turbo-install
+prune extern/libpng/build
+prune extern/libpng/libpng-install
+prune extern/libtiff/_build
+prune extern/libtiff/libtiff-install
+prune extern/tesseract/build
+prune extern/tesseract/tesseract-install
+prune extern/zlib/build
+prune extern/zlib/zlib-install

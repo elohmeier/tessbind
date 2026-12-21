@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any
+from types import TracebackType
+from typing import Self
 
 import tessbind._core as m
 from tessbind.utils import get_tessdata_prefix
@@ -59,7 +60,7 @@ class TessbindManager:
         if page_seg_mode is not None:
             self.page_seg_mode = page_seg_mode
 
-    def __enter__(self) -> TessbindManager:
+    def __enter__(self) -> Self:
         """Enter the runtime context and initialize the Tessbind object.
 
         Returns:
@@ -112,7 +113,7 @@ class TessbindManager:
         self,
         exc_type: type[BaseException] | None,
         exc_val: BaseException | None,
-        exc_tb: Any,
+        exc_tb: TracebackType | None,
     ) -> None:
         """Exit the runtime context and clean up the Tessbind object.
 

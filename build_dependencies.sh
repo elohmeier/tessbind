@@ -25,8 +25,11 @@ cd build
 cmake \
     -DCMAKE_INSTALL_PREFIX="$(pwd)/../zlib-install" \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+    -DZLIB_BUILD_TESTING=OFF \
+    -DZLIB_BUILD_SHARED=OFF \
+    -DZLIB_BUILD_STATIC=ON \
     ..
-cmake --build . --target install
+cmake --build . --parallel --target install
 
 # Detect actual lib directory
 if [ -d "../zlib-install/lib64" ]; then
@@ -50,7 +53,7 @@ cmake \
     -DZLIB_LIBRARY="$(pwd)/../../zlib/zlib-install/${ZLIB_LIB}/libz.a" \
     -DZLIB_INCLUDE_DIR="$(pwd)/../../zlib/zlib-install/include" \
     ..
-cmake --build . --target install
+cmake --build . --parallel --target install
 
 # Detect actual lib directory
 if [ -d "../libpng-install/lib64" ]; then
@@ -72,7 +75,7 @@ cmake \
     -DENABLE_STATIC=ON \
     -DWITH_TURBOJPEG=OFF \
     ..
-cmake --build . --target install
+cmake --build . --parallel --target install
 
 # Detect actual lib directory
 if [ -d "../libjpeg-turbo-install/lib64" ]; then
@@ -98,7 +101,9 @@ cmake \
     -DZLIB_LIBRARY="$(pwd)/../../zlib/zlib-install/${ZLIB_LIB}/libz.a" \
     -DZLIB_INCLUDE_DIR="$(pwd)/../../zlib/zlib-install/include" \
     -Djpeg=ON \
+    -Djpeg-prefer-standard=ON \
     -Djpeg12=OFF \
+    -DHAVE_JPEGTURBO_DUAL_MODE_12=FALSE \
     -DHAVE_JPEGTURBO_DUAL_MODE_8_12=FALSE \
     -DJPEG_LIBRARY="$(pwd)/../../libjpeg-turbo/libjpeg-turbo-install/${LIBJPEG_LIB}/libjpeg.a" \
     -DJPEG_INCLUDE_DIR="$(pwd)/../../libjpeg-turbo/libjpeg-turbo-install/include" \
@@ -111,7 +116,7 @@ cmake \
     -DCMAKE_DISABLE_FIND_PACKAGE_OpenGL=TRUE \
     -DCMAKE_DISABLE_FIND_PACKAGE_GLUT=TRUE \
     ..
-cmake --build . --target install
+cmake --build . --parallel --target install
 
 # Detect actual lib directory
 if [ -d "../libtiff-install/lib64" ]; then
@@ -147,7 +152,7 @@ cmake \
     -DZLIB_LIBRARY="$(pwd)/../../zlib/zlib-install/${ZLIB_LIB}/libz.a" \
     -DZLIB_INCLUDE_DIR="$(pwd)/../../zlib/zlib-install/include" \
     ..
-cmake --build . --target install
+cmake --build . --parallel --target install
 
 # Detect actual lib directory
 if [ -d "../leptonica-install/lib64" ]; then
@@ -171,6 +176,6 @@ cmake \
     -DDISABLE_ARCHIVE=ON \
     -DLeptonica_DIR="$(pwd)/../../leptonica/leptonica-install/${LEPTONICA_LIB}/cmake/leptonica" \
     ..
-cmake --build . --target install
+cmake --build . --parallel --target install
 popd
 

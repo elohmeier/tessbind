@@ -1,22 +1,3 @@
-from __future__ import annotations
-
-def add(_x: int, _y: int) -> int:
-    """
-    Add two numbers.
-    """
-
-def subtract(_x: int, _y: int) -> int:
-    """
-    Subtract two numbers.
-
-    Args:
-        _x (int): The first number.
-        _y (int): The second number to subtract from the first.
-
-    Returns:
-        int: The result of subtracting _y from _x.
-    """
-
 def api_version() -> str:
     """
     Returns the version identifier of the Tesseract API.
@@ -27,7 +8,7 @@ def api_version() -> str:
 
 class TessBaseAPI:
     """
-    A class that provides an low-level interface to the Tesseract OCR engine.
+    A class that provides a low-level interface to the Tesseract OCR engine.
 
     This class allows for initialization of the Tesseract API, setting image data,
     performing OCR, and retrieving results. It also provides control over page
@@ -58,12 +39,12 @@ class TessBaseAPI:
         Set the page segmentation mode.
         """
 
-    def set_image_from_bytes(self, content: bytes) -> None:
+    def set_image_from_bytes(self, image_bytes: bytes) -> None:
         """
         Set the image data for OCR processing.
 
         Args:
-            content (bytes): The image data as bytes.
+            image_bytes (bytes): The image data as bytes.
         """
 
     @property
@@ -76,12 +57,12 @@ class TessBaseAPI:
         """
 
     @property
-    def all_word_confidences(self) -> int:
+    def all_word_confidences(self) -> list[int]:
         """
         Get the confidence values for all words in the result.
 
         Returns:
-            int: An integer representing the confidence values.
+            list[int]: Word confidence values (0-100).
         """
 
     def recognize(self) -> int:

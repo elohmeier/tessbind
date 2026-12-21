@@ -30,11 +30,15 @@ def get_tessdata_prefix() -> str:
     system = platform.system()
 
     if system == "Linux":
-        path = pathlib.Path(
-            "/usr/share/tesseract-ocr/5/tessdata"
-        )  # Ubuntu default location
-        if path.exists():
-            return str(path)
+        linux_candidates = (
+            "/usr/share/tesseract-ocr/5/tessdata",  # Debian / Ubuntu
+            "/usr/share/tesseract/tessdata",  # Fedora / RHEL
+            "/usr/share/tessdata",  # Arch / openSUSE / Alpine
+        )
+        for candidate in linux_candidates:
+            path = pathlib.Path(candidate)
+            if path.exists():
+                return str(path)
 
     def _find_tessdata(root_dir: str) -> str | None:
         root = pathlib.Path(root_dir)

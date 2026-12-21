@@ -7,7 +7,7 @@
 [![PyPI platforms][pypi-platforms]][pypi-link]
 [![License][license-badge]][license-link]
 
-Python 3.12+ bindings for Tesseract built with pybind11. The package vendors the native dependencies (leptonica, libpng, zlib) so you only need Tesseract's trained data files available at runtime.
+Python 3.12+ bindings for Tesseract built with pybind11. The package vendors its native dependencies (Tesseract, Leptonica, libjpeg-turbo, libtiff, libpng, zlib) so you only need Tesseract's trained data files available at runtime.
 
 ## Installation
 

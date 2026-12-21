@@ -6,9 +6,10 @@ readme = "README.md"
 authors = [{ name = "Enno Richter", email = "enno@nerdworks.de" }]
 requires-python = ">=3.12"
 license = "Apache-2.0"
-dependencies = ["typing-extensions>=4.6;python_version<'3.11'"]
+license-files = ["LICENSE"]
+dependencies = []
 classifiers = [
-  "Development Status :: 1 - Planning",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
   "Operating System :: OS Independent",
@@ -18,34 +19,32 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Scientific/Engineering",
   "Typing :: Typed",
 ]
 
 [project.urls]
-Documentation = "https://tessbind.readthedocs.io/"
+Homepage = "https://github.com/elohmeier/tessbind"
 "Bug Tracker" = "https://github.com/elohmeier/tessbind/issues"
 Discussions = "https://github.com/elohmeier/tessbind/discussions"
 Changelog = "https://github.com/elohmeier/tessbind/releases"
 
 [project.optional-dependencies]
-dev = ["pytest>=6", "pytest-cov>=3"]
-docs = [
-  "furo>=2023.08.17",
-  "myst-parser>=0.13",
-  "sphinx>=7.0",
-  "sphinx-autodoc-typehints",
-  "sphinx-copybutton",
-]
-test = ["pytest>=6", "pytest-cov>=3"]
+dev = ["mypy>=1.15", "pytest>=8", "pytest-cov>=5", "ruff>=0.11"]
+test = ["pytest>=8", "pytest-cov>=5"]
+
+[dependency-groups]
+dev = ["mypy>=1.15", "pytest>=8", "pytest-cov>=5", "ruff>=0.11"]
 
 [build-system]
-requires = ["setuptools>=42", "pybind11"]
+requires = ["setuptools>=77.0.3", "pybind11>=3.1"]
 build-backend = "setuptools.build_meta"
 
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
 build_command = """
+    command -v uv >/dev/null || pip install --quiet uv
     uv lock --upgrade-package tessbind
     git add uv.lock
 """
@@ -57,13 +56,11 @@ ignore = [
   "CLAUDE.md",
   ".copier-answers.yml",
   ".github/**",
-  "docs/**",
-  "noxfile.py",
 ]
 
 [tool.cibuildwheel]
 archs = ["auto64"]
-build = ["cp312-*", "cp313-*", "cp314-*"]
+build = ["cp312-*", "cp313-*", "cp314-*", "cp315-*"]
 skip = "*-musllinux*"
 test-command = "pytest -m \"not slow\" {project}/tests"
 test-extras = ["test"]
@@ -78,7 +75,7 @@ before-test = [
 before-test = ["brew install tesseract"]
 
 [tool.pytest.ini_options]
-minversion = "6.0"
+minversion = "8.0"
 addopts = ["-ra", "--showlocals", "--strict-markers", "--strict-config"]
 xfail_strict = true
 filterwarnings = ["error"]
@@ -93,7 +90,7 @@ report.exclude_also = ['\.\.\.', 'if typing.TYPE_CHECKING:']
 
 [tool.mypy]
 files = ["src", "tests"]
-python_version = "3.8"
+python_version = "3.12"
 warn_unused_configs = true
 strict = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
@@ -108,7 +105,7 @@ disallow_incomplete_defs = true
 
 
 [tool.ruff]
-target-version = "py38"
+target-version = "py312"
 exclude = ["extern/**"]
 
 [tool.ruff.lint]
@@ -141,27 +138,14 @@ ignore = [
   "ISC001",  # Conflicts with formatter
 ]
 isort.required-imports = ["from __future__ import annotations"]
-# Uncomment if using a _compat.typing backport
-# typing-modules = ["tessbind._compat.typing"]
 
 [tool.ruff.lint.per-file-ignores]
+"**/*.pyi" = ["I002"]
 "tests/**" = ["T20"]
-"noxfile.py" = ["T20"]
-
-
-[tool.pylint]
-py-version = "3.8"
-extension-pkg-allow-list = ["tessbind._core"]
-reports.output-format = "colorized"
-similarities.ignore-imports = "yes"
-messages_control.disable = [
-  "design",
-  "fixme",
-  "line-too-long",
-  "missing-module-docstring",
-  "missing-function-docstring",
-  "wrong-import-position",
-]
 
 [tool.uv]
-cache-keys = [{ file = "setup.py" }, { file = "src/main.cpp" }]
+cache-keys = [
+  { file = "setup.py" },
+  { file = "src/main.cpp" },
+  { file = "build_dependencies.sh" },
+]

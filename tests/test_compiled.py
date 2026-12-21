@@ -5,13 +5,8 @@ from pathlib import Path
 import pytest
 
 import tessbind._core as m
-from tessbind.manager import TessbindManager
+from tessbind.manager import TessbindManager, TessbindManagerClosedError
 from tessbind.utils import get_tessdata_prefix
-
-try:
-    from tqdm.auto import trange
-except ImportError:
-    trange = range
 
 
 def test_api_version():
@@ -40,8 +35,9 @@ def test_lowlevel_ocr():
     tb.end()
 
 
-def test_manager_roundtrip():
-    sample_file = Path(__file__).parent / "hello.png"
+@pytest.mark.parametrize("filename", ["hello.png", "hello.jpg", "hello.tif"])
+def test_manager_roundtrip(filename: str):
+    sample_file = Path(__file__).parent / filename
 
     with TessbindManager() as tm:
         text, confidences = tm.ocr_image_bytes(sample_file.read_bytes())
@@ -51,12 +47,39 @@ def test_manager_roundtrip():
     assert all(80 <= c <= 100 for c in confidences)
 
 
+def test_manager_page_seg_mode():
+    sample_file = Path(__file__).parent / "hello.png"
+
+    with TessbindManager(page_seg_mode=m.PageSegMode.SINGLE_LINE) as tm:
+        assert tm.page_seg_mode == m.PageSegMode.SINGLE_LINE
+        tm.page_seg_mode = m.PageSegMode.SINGLE_BLOCK
+        assert tm.page_seg_mode == m.PageSegMode.SINGLE_BLOCK
+        text, confidences = tm.ocr_image_bytes(sample_file.read_bytes())
+
+    assert text == "Hello, World!\n"
+    assert confidences
+
+
 def test_manager_after_close():
     tm = TessbindManager()
     tm.close()
 
-    with pytest.raises(RuntimeError):
+    with pytest.raises(TessbindManagerClosedError):
         tm.ocr_image_bytes(b"invalid")
+
+    with pytest.raises(TessbindManagerClosedError):
+        _ = tm.page_seg_mode
+
+    with pytest.raises(TessbindManagerClosedError):
+        tm.page_seg_mode = m.PageSegMode.AUTO
+
+    with pytest.raises(TessbindManagerClosedError), tm:
+        pass
+
+
+def test_get_tessdata_prefix_env(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("TESSDATA_PREFIX", "/custom/tessdata")
+    assert get_tessdata_prefix() == "/custom/tessdata"
 
 
 @pytest.mark.slow
@@ -67,7 +90,7 @@ def test_many_calls():
 
     tb = m.TessBaseAPI(tessdata, "eng")
 
-    for _ in trange(1000):
+    for _ in range(1000):
         tb.set_image_from_bytes(sample_file.read_bytes())
 
         res = tb.recognize()

@@ -2,11 +2,11 @@
 
 ## Project Structure & Module Organization
 - Core C++ binding lives in `src/main.cpp`; the Python package is in `src/tessbind/` with the built extension `_core` and helpers like `manager.py` and `utils.py`.
-- Third-party sources are vendored under `extern/` (zlib, libpng, leptonica, tesseract) and compiled during builds; avoid manual edits there.
+- Third-party sources are vendored under `extern/` (zlib, libpng, libjpeg-turbo, libtiff, leptonica, tesseract) and compiled during builds; avoid manual edits there.
 - Python packaging metadata sits in `pyproject.toml` and `setup.py`; distribution artifacts land in `dist/`.
 - Tests live in `tests/` with fixtures such as `hello.png`; helper scripts for setup/cleanup are in `scripts/`.
 
--## Build, Test, and Development Commands
+## Build, Test, and Development Commands
 - Use `mise install` to set up the `.venv` defined in `.mise.toml`; activate it (`source .venv/bin/activate`) before builds.
 - `uv sync --extra test`: create/update the virtualenv and install dev deps; triggers `build_dependencies.sh` to compile vendored libs, so ensure `cmake` and a compiler are available.
 - `uv run python -m build`: produce sdist/wheel in `dist/`.
