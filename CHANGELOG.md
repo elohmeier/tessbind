@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.3.0 (2026-12-21)
+
+### Features
+
+- Add Python 3.15 support and update vendored deps and CI
+  ([`67b95b7`](https://github.com/elohmeier/tessbind/commit/67b95b7224e3c1d9eeebbcbc485bad15ec4316bd))
+
+
 ## v1.2.0 (2026-02-23)
 
 ### Chores
